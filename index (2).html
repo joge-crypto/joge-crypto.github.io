@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>The Black Goat</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,Arial,sans-serif;background:#070707;color:#f5f5f5;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.c{max-width:1100px;margin:0 auto;padding:0 20px}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(7,7,7,.92);backdrop-filter:blur(14px);border-bottom:1px solid #222;padding:16px 0}
+nav .c{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:700;color:#d8b15a}
+.nl{display:flex;gap:24px;list-style:none;align-items:center}
+.nl a{font-size:14px;color:#aaa;transition:.3s}
+.nl a:hover{color:#d8b15a}
+
+.buy-nav{
+  display:inline-block !important;
+  padding:10px 22px !important;
+  border-radius:50px !important;
+  font-size:14px !important;
+  font-weight:700 !important;
+  background:#00dc82 !important;
+  color:#000 !important;
+  letter-spacing:1px;
+  transition:.3s;
+  z-index:999;
+}
+.buy-nav:hover{background:#00f590 !important;box-shadow:0 6px 20px rgba(0,220,130,.4)}
+
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:80px 20px;
+  background:url('messi.png') center center / cover no-repeat;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;bottom:0;
+  background:linear-gradient(to bottom,rgba(7,7,7,.6),rgba(7,7,7,.85));
+  z-index:1;
+}
+.hero-content{
+  position:relative;
+  z-index:10;
+}
+
+.badge{display:inline-block;padding:8px 18px;border-radius:50px;border:1px solid rgba(216,177,90,.25);background:rgba(216,177,90,.08);font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#d8b15a;margin-bottom:24px}
+.hero h1{font-size:clamp(38px,7vw,76px);font-weight:800;letter-spacing:-2px;margin-bottom:20px;line-height:1.1}
+.hero h1 span{background:linear-gradient(135deg,#d8b15a,#f5d98a,#8b6b2c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:17px;color:#ddd;margin-bottom:32px;max-width:520px;margin-left:auto;margin-right:auto}
+.hb{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:20}
+
+.buy-btn{
+  display:inline-block !important;
+  padding:18px 44px !important;
+  border-radius:50px !important;
+  font-size:17px !important;
+  font-weight:700 !important;
+  background:#00dc82 !important;
+  color:#000 !important;
+  letter-spacing:1px;
+  transition:.3s;
+  box-shadow:0 8px 30px rgba(0,220,130,.35);
+  animation:pulse 2s infinite;
+  position:relative;
+  z-index:20;
+  cursor:pointer;
+}
+.buy-btn:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(0,220,130,.5) !important}
+@keyframes pulse{0%,100%{box-shadow:0 8px 30px rgba(0,220,130,.35)}50%{box-shadow:0 8px 40px rgba(0,220,130,.55)}}
+
+.btn-s{
+  display:inline-block !important;
+  padding:14px 30px !important;
+  border-radius:50px !important;
+  font-size:15px !important;
+  font-weight:600 !important;
+  border:2px solid #fff !important;
+  color:#f5f5f5 !important;
+  background:transparent !important;
+  transition:.3s;
+  position:relative;
+  z-index:20;
+  cursor:pointer;
+}
+.btn-s:hover{border-color:#d8b15a !important;color:#d8b15a !important}
+
+.btn-x{
+  display:inline-flex !important;
+  align-items:center;
+  gap:9px;
+  margin-top:16px !important;
+  padding:13px 30px !important;
+  border-radius:50px !important;
+  font-size:15px !important;
+  font-weight:600 !important;
+  border:2px solid #333 !important;
+  color:#f5f5f5 !important;
+  background:#000 !important;
+  transition:.3s;
+  position:relative;
+  z-index:20;
+  cursor:pointer;
+}
+.btn-x:hover{border-color:#f5f5f5 !important;background:#151515 !important;transform:translateY(-2px)}
+.btn-x svg{width:16px;height:16px;fill:#f5f5f5}
+
+.sec{padding:80px 0;border-bottom:1px solid #222}
+.sh{text-align:center;margin-bottom:50px}
+.ey{display:inline-block;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#d8b15a;margin-bottom:10px}
+.sh h2{font-size:clamp(26px,4vw,42px);font-weight:700;margin-bottom:10px}
+.sh p{max-width:600px;margin:0 auto;color:#aaa}
+
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.sg h3{font-size:34px;font-weight:700;background:linear-gradient(135deg,#d8b15a,#f5d98a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px}
+.sg p{color:#aaa;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.at h2{font-size:clamp(26px,4vw,40px);font-weight:700;margin-bottom:16px}
+.at p{color:#aaa;margin-bottom:14px}
+.ab{aspect-ratio:1;max-width:360px;margin:0 auto;border-radius:20px;background:linear-gradient(135deg,rgba(216,177,90,.1),rgba(216,177,90,.03));border:1px solid rgba(216,177,90,.12);display:flex;align-items:center;justify-content:center;font-size:90px}
+
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.fc{background:rgba(17,17,17,.8);border:1px solid rgba(216,177,90,.1);border-radius:18px;padding:32px 24px;transition:.3s}
+.fc:hover{transform:translateY(-4px);border-color:rgba(216,177,90,.25)}
+.fi{font-size:36px;margin-bottom:14px}
+.fc h3{font-size:18px;margin-bottom:8px}
+.fc p{color:#aaa;font-size:14px}
+
+.rg{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.rc{background:rgba(17,17,17,.7);border:1px solid rgba(216,177,90,.12);border-radius:18px;padding:24px 20px;transition:.3s}
+.rc:hover{transform:translateY(-5px);border-color:rgba(216,177,90,.25)}
+.rm{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:14px;background:linear-gradient(135deg,#d8b15a,#8b6b2c);color:#111;font-weight:700;font-size:17px}
+.rc h3{font-size:18px;margin-bottom:8px}
+.rc p{color:#aaa;font-size:14px}
+
+.buy-sec{padding:80px 0;text-align:center;border-bottom:1px solid #222;background:linear-gradient(135deg,rgba(0,220,130,.04),rgba(216,177,90,.04))}
+.buy-sec h2{font-size:clamp(28px,4vw,44px);font-weight:700;margin-bottom:14px}
+.buy-sec p{color:#aaa;max-width:500px;margin:0 auto 30px}
+
+.mq{padding:80px 0;text-align:center;border-bottom:1px solid #222}
+.mq blockquote{max-width:700px;margin:0 auto;font-size:clamp(20px,3vw,32px);font-weight:600;font-style:italic;line-height:1.4}
+.mq .au{margin-top:22px;font-size:13px;color:#d8b15a;letter-spacing:2px;text-transform:uppercase;font-style:normal}
+
+footer{padding:50px 0 24px;text-align:center}
+footer p{color:#888;font-size:13px;margin-top:16px}
+.fl{display:flex;gap:20px;justify-content:center;list-style:none}
+.fl a{color:#aaa;font-size:14px;transition:.3s}
+.fl a:hover{color:#d8b15a}
+
+@media(max-width:900px){
+  .sg,.rg{grid-template-columns:repeat(2,1fr)}
+  .fg,.ag{grid-template-columns:1fr}
+  .nl{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="c">
+<div class="logo">🐐 THE BLACK GOAT</div>
+<ul class="nl">
+<li><a href="#about">About</a></li>
+<li><a href="#features">Features</a></li>
+<li><a href="#roadmap">Roadmap</a></li>
+<li><a href="https://pump.fun/coin/TOKENOSOITE" target="_blank" class="buy-nav">💰 Buy $BGOAT</a></li>
+</ul>
+</div></nav>
+
+<section class="hero">
+<div class="hero-content">
+<div class="badge">🔥 Premium Crypto on Solana</div>
+<h1>The <span>Black Goat</span></h1>
+<p>A movement built on greatness, legacy, and the unstoppable GOAT mentality. No shortcuts. Only legends.</p>
+<div class="hb">
+<a href="https://pump.fun/coin/TOKENOSOITE" target="_blank" class="buy-btn">💰 Buy $BGOAT on Pump.fun</a>
+<a href="#about" class="btn-s">Learn More</a>
+</div>
+<a href="https://x.com/Jsssi14" target="_blank" class="btn-x"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.6 8.7L23.3 22H16.9l-5-6.5-5.7 6.5H2.9l8.1-9.3L2 2h6.6l4.5 6 5.8-6zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20z"/></svg>Follow on X</a>
+</div>
+</section>
+
+<section class="sec"><div class="c">
+<div class="sg">
+<div><h3>SOON</h3><p>Launch Date</p></div>
+<div><h3>TBA</h3><p>Market Cap</p></div>
+<div><h3>0</h3><p>Holders</p></div>
+<div><h3>100%</h3><p>GOAT Energy</p></div>
+</div>
+</div></section>
+
+<section class="sec" id="about"><div class="c">
+<div class="ag">
+<div class="at">
+<div class="ey">Who We Are</div>
+<h2>Built for Greatness</h2>
+<p>The Black Goat isn't just a token — it's a statement. We represent those who refuse to settle, who build empires from nothing.</p>
+<p>Our community is a tribe of believers, builders, and legends in the making.</p>
+</div>
+<div class="ab">🐐</div>
+</div>
+</div></section>
+
+<section class="sec" id="features"><div class="c">
+<div class="sh"><div class="ey">Why Choose Us</div><h2>What Sets Us Apart</h2></div>
+<div class="fg">
+<div class="fc"><div class="fi">🔒</div><h3>Secure</h3><p>Smart contract fully audited and verified.</p></div>
+<div class="fc"><div class="fi">👥</div><h3>Community First</h3><p>Every decision shaped by holders.</p></div>
+<div class="fc"><div class="fi">🚀</div><h3>Deflationary</h3><p>Built-in burn reduces supply over time.</p></div>
+<div class="fc"><div class="fi">💎</div><h3>Diamond Rewards</h3><p>Long-term holders earn passive rewards.</p></div>
+<div class="fc"><div class="fi">⚡</div><h3>Lightning Fast</h3><p>Near-zero fees on Solana blockchain.</p></div>
+<div class="fc"><div class="fi">🌐</div><h3>Global Vision</h3><p>Building bridges across communities worldwide.</p></div>
+</div>
+</div></section>
+
+<section class="sec" id="roadmap"><div class="c">
+<div class="sh"><div class="ey">The Path Forward</div><h2>Roadmap</h2></div>
+<div class="rg">
+<div class="rc"><div class="rm">1</div><h3>Foundation</h3><p>Token launch, website, audit, community building.</p></div>
+<div class="rc"><div class="rm">2</div><h3>Growth</h3><p>CEX listings, influencer partnerships, 10K holders.</p></div>
+<div class="rc"><div class="rm">3</div><h3>Expansion</h3><p>Major exchanges, cross-chain bridges, NFT collection.</p></div>
+<div class="rc"><div class="rm">4</div><h3>Legacy</h3><p>DAO governance, ecosystem fund, real-world utility.</p></div>
+</div>
+</div></section>
+
+<section class="buy-sec"><div class="c">
+<h2>Ready to Join the Herd?</h2>
+<p>Swap SOL for $BGOAT directly on Pump.fun. Fast, simple, and secure.</p>
+<a href="https://pump.fun/coin/TOKENOSOITE" target="_blank" class="buy-btn">💰 Buy $BGOAT Now</a>
+</div></section>
+
+<section class="mq"><div class="c">
+<blockquote>"The GOAT doesn't follow the herd — the herd follows the GOAT."</blockquote>
+<div class="au">— The Black Goat Community</div>
+</div></section>
+
+<footer><div class="c">
+<ul class="fl"><li><a href="#">Twitter</a></li><li><a href="#">Telegram</a></li><li><a href="#">Discord</a></li></ul>
+<p>&copy; 2025 The Black Goat. All rights reserved.</p>
+</div></footer>
+
+</body>
+</html>
